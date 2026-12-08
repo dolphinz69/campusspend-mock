@@ -1,0 +1,29 @@
+{
+  "name": "campusspend-mock",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "dependencies": {
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^4.7.0",
+    "rollup": "npm:@rollup/wasm-node@^4.70.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^6.4.6"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4"
+  },
+  "private": true
+}

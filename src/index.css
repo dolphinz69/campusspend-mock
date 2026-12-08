@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+}
+
+:root {
+  color: #181b36;
+  background: #f5f6fb;
+  font-synthesis: none;
+  --muted: #585f76;
+  --border: #e3e5f0;
+  --primary: #5038c0;
+}
+
+@layer base {
+  body { @apply m-0 min-w-0 font-sans antialiased; }
+  h1 { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
+  h2 { @apply text-lg font-semibold tracking-tight; }
+  label { @apply mb-1.5 block text-sm font-semibold; }
+  button, summary, select { @apply cursor-pointer; }
+  input, select { @apply min-h-11 w-full min-w-0 rounded-lg border bg-white px-3 text-sm; border-color: #cbd0df; }
+  input::placeholder { color: #686e82; }
+  :focus-visible { @apply outline-2 outline-offset-2; outline-color: var(--primary); }
+  [aria-invalid="true"] { border-color: #a5243d; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-8; }
+  .site-header { @apply border-b bg-white; border-color: var(--border); }
+  .header-inner { @apply flex min-h-[68px] flex-wrap items-center justify-between gap-2 py-2; }
+  .brand { @apply flex items-center gap-2.5 text-lg font-bold tracking-tight; }
+  .brand > span { @apply grid size-9 place-items-center rounded-xl text-white; background: var(--primary); }
+  .month-control { @apply flex items-center gap-2 rounded-lg border pl-2.5; border-color: var(--border); color: var(--muted); }
+  .month-control input { @apply min-h-9 w-auto border-0 py-1 pr-2 pl-0 font-semibold; }
+  .dashboard { @apply grid gap-5 pt-7 sm:pt-9; }
+  .page-heading { @apply mb-1 flex flex-wrap items-end justify-between gap-4; }
+  .eyebrow { @apply mb-1.5 text-xs font-bold tracking-widest uppercase; color: var(--primary); }
+  .subheading { @apply mt-2 text-sm sm:text-base; color: var(--muted); }
+  .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors; }
+  .primary { @apply text-white; background: var(--primary); }
+  .primary:hover { background: #412ba7; }
+  .secondary { @apply border bg-white; border-color: #d8daea; color: #38278c; }
+  .secondary:hover { background: #eeebfc; }
+  .budget-form input { @apply w-28; }
+  .card { @apply min-w-0 rounded-2xl border bg-white; border-color: var(--border); box-shadow: 0 3px 10px #26234a06; }
+  .summary-grid { @apply grid gap-3 sm:grid-cols-3 sm:gap-4; }
+  .metric { @apply p-4 sm:p-5; }
+  .metric-heading { @apply flex items-center gap-2.5; }
+  .metric-heading h2 { @apply text-sm font-semibold tracking-normal; }
+  .icon-tile { @apply grid size-9 shrink-0 place-items-center rounded-xl; color: var(--primary); background: #eeebff; }
+  .icon-tile.green { color: #096b57; background: #e5f6ef; }
+  .icon-tile.amber { color: #89580d; background: #fff2d9; }
+  .metric-value { @apply my-1 text-2xl font-bold tracking-tight break-all tabular-nums lg:text-3xl; }
+  .muted { @apply text-sm; color: var(--muted); }
+  .progress { @apply mt-3 h-2 overflow-hidden rounded-full; background: #ececf4; }
+  .progress span { @apply block h-full rounded-full; background: currentColor; }
+  .healthy { color: #08745e; }
+  .caution { color: #855307; }
+  .danger { color: #a5243d; }
+  .panel { @apply p-4 sm:p-5; }
+  .panel-heading { @apply flex flex-wrap items-center justify-between gap-2; }
+  .expense-form { @apply mt-3 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,.7fr)_minmax(0,1fr)_minmax(0,1fr)_auto]; }
+  .expense-form button { @apply lg:mt-[26px]; }
+  .error { @apply mt-1 text-sm font-medium; color: #a5243d; }
+  .form-feedback { @apply mt-2 text-sm; color: #08745e; }
+  .analysis-grid { @apply grid items-start gap-5 lg:grid-cols-[1.2fr_1fr]; }
+  .chart-layout { @apply mt-3 grid items-center gap-3 sm:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] lg:max-xl:grid-cols-1; }
+  .chart-wrap { @apply relative mx-auto h-[188px] w-full max-w-[250px]; }
+  .chart-centre { @apply pointer-events-none absolute inset-0 grid content-center justify-items-center text-center; }
+  .chart-centre span { @apply text-xs; color: var(--muted); }
+  .chart-centre strong { @apply text-lg; }
+  .chart-legend li { @apply grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 border-b py-2.5 text-sm last:border-0; border-color: var(--border); }
+  .chart-legend li > span:first-child { @apply flex min-w-0 items-center gap-2 wrap-anywhere; }
+  .chart-legend .muted { @apply min-w-10 text-right tabular-nums; }
+  .dot { @apply inline-block size-2.5 shrink-0 rounded-full; }
+  .chart-empty { @apply my-3 grid min-h-48 place-content-center justify-items-center gap-3 text-center; }
+  .empty-ring { @apply grid size-24 place-items-center rounded-full border-[12px]; border-color: #eeebfc; color: #654fc1; }
+  .insight-copy { @apply my-3 text-sm leading-relaxed; color: var(--muted); }
+  .warning { @apply flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm; background: #fff4db; }
+  .warning.danger { background: #fff0f3; }
+  .warning svg { @apply shrink-0; }
+  .forecast-grid { @apply my-3 grid gap-2 min-[380px]:grid-cols-2; }
+  .forecast-grid > div { @apply min-w-0 rounded-xl p-3; background: #f5f4fb; }
+  .forecast-grid dt { @apply text-sm font-semibold; }
+  .forecast-grid dd { @apply my-1 text-lg font-bold break-all tabular-nums; }
+  .forecast-grid p, details p { @apply text-xs leading-relaxed; color: var(--muted); }
+  details summary { @apply rounded py-1 text-sm font-semibold; color: var(--primary); }
+  details summary svg { @apply mr-1 inline; }
+  details p { @apply mt-2; }
+  .empty { @apply grid justify-items-center gap-1 py-8 text-center text-sm; color: var(--muted); }
+  .empty p { @apply font-semibold; color: #181b36; }
+  .empty svg { @apply mb-2; color: var(--primary); }
+  .expense-list { @apply mt-2; }
+  .expense-list li { @apply grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 border-b py-2.5 text-sm last:border-0 min-[380px]:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-3; border-color: var(--border); }
+  .expense-icon { @apply hidden size-9 place-items-center rounded-lg min-[380px]:grid; color: var(--primary); background: #eeebff; }
+  .expense-description { @apply grid gap-0.5 break-words; }
+  .expense-description span { @apply flex flex-wrap items-center gap-1.5 text-xs; color: var(--muted); }
+  .delete-button { @apply grid size-11 place-items-center rounded-lg; color: #a5243d; }
+  .delete-button:hover { background: #fff0f3; }
+  .site-footer { @apply flex items-center gap-2 py-6 text-xs; color: var(--muted); }
+}
